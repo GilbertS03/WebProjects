@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movies</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Modal dropdown from the navbar that will make a small screen for the add form -->
+<div class="modal fade" id="createMovieModal" tabindex="-1" aria-labelledby="createMovieModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h1 class="modal-title fs-5" id="createMovieModalLabel"><b>Add Movie</b></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="movieTitle" class="form-label">Movie Title</label>
+                    <input type="email" class="form-control" id="movieTitle" placeholder="La La Land">
+                    <p id="movieTitleError" class="error">Title must be at least 3 characters long</p>
+                </div>
+                <div class="mb-3">
+                    <label for="movieDesc" class="form-label">Movie Description</label>
+                    <textarea class="form-control" id="movieDesc" rows="3" placeholder="Greatest Movie ever..."></textarea>
+                    <p id="movieDescError" class="error">Description must be at least 10 characters long</p>
+                </div>
+                <div class="mb-3">
+                    <label for="movieYear" class="form-label">Release Year</label>
+                    <input type="number" class="form-control" id="movieYear" placeholder="Enter a Year...">
+                    <p id="movieYearError" class="error">Movie Year must be between 1880 and </p> <!-- TODO Must append current year on here -->
+                </div>
+                <div class="mb-3">
+                    <label for="movieDirector" class="form-label">Movie Director</label>
+                    <input type="email" class="form-control" id="movieDirector" placeholder="Damien Chazelle...">
+                    <p id="movieDirectorError" class="error">Director name must be at least 3 characters long</p>
+                </div>
+                <div class="mb-3">
+                    <label for="movieBudget" class="form-label">Budget</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input id="movieBudget" type="number" class="form-control" placeholder="Enter the budget in millions...">
+                        <span class="input-group-text">M</span>
+                        <p id="movieBudgetError" class="error">Budget must be between 1 million and 1 billion (1000 million)</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="movieBoxOffice" class="form-label">Budget</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input id="movieBoxOffice" type="number" class="form-control" placeholder="Enter the box office in millions...">
+                        <span class="input-group-text">M</span>
+                        <p id="movieBoxOfficeError" class="error">Box office must be between 1 million and 1 billion (1000 million)</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="movieLeadActor" class="form-label">Lead Actor</label>
+                    <div id="movieLeadActor" class="input-group">
+                        <span class="input-group-text">First and last name</span>
+                        <input id="leadActorFirst" type="text" aria-label="First name" class="form-control" placeholder="Ryan">
+                        <input id="leadActorLast" type="text" aria-label="Last name" class="form-control" placeholder="Gosling">
+                        <p id="movieLeadActorError" class="error">Lead Actor must have first and last name and at least 3 characters long</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="movieLeadActorRole" class="form-label">Lead Actor Role</label>
+                    <input type="email" class="form-control" id="movieLeadActorRole" placeholder="Sebastian Wilder...">
+                    <p id="movieLeadActorRoleError" class="error">Lead Role should have at least 3 characters</p>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button id="clearFormButton" onclick="clearFields()" type="button" class="btn btn-secondary">Clear Form</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button onclick="submitAnswers()" type="button" class="btn btn-primary">Add Movie!</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="filterByDirectorModal" tabindex="-1" aria-labelledby="filterByDirectorModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success">
+                <h5 class="modal-title" id="filterByDirectorModalLabel"><b>Filter by Director</b></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label for="dropdown" class="form-label">Select Director</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <select id="dropdown" class="form-select" aria-label="Directors" onchange="filterDirectors()">
+                            <option selected>Show all directors</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <button id="clearFilter" onclick="getDataFromJSON()" type="button" class="btn btn-outline-success">
+                            Clear Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <u><a class="navbar-brand" href="#">Current Movies Database</a></u>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <u><a class="nav-link active" aria-current="page" href="#">Home</a></u>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link active" data-bs-toggle="modal" data-bs-target="#createMovieModal">
+                        <u>Add Movie</u>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link active" data-bs-toggle="modal" data-bs-target="#filterByDirectorModal">
+                        <u>Filter by Director</u>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <div id="successContainer" class="nav-link active bg-primary">Movie Added Successfully!</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <table id="tableContainer" class="table table-success table-striped">
+        <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Director</th>
+            <th>Year</th>
+            <th>Box Office</th>
+            <th>Lead Actor</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody">
+<!--            This is where we will insert the data1-->
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+<script src="js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

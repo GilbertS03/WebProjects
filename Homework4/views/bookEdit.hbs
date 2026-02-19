@@ -1,0 +1,50 @@
+<h1>Edit: {{book.title}}</h1>
+
+<form action="/books/{{book.id}}?_method=PUT" method="POST">
+    <p>
+        <label>Title<br>
+            <input name="title" value="{{book.title}}">
+        </label>
+        {{#if errors.title}}
+        <div style="color: red;">
+            {{errors.title}}
+        </div>
+        {{/if}}
+    </p>
+    <p>
+        <label>Author<br>
+            <input name="author" value="{{book.author}}">
+        </label>
+        {{#if errors.author}}
+        <div style="color: red;">
+            {{errors.author}}
+        </div>
+        {{/if}}
+    </p>
+    <p>
+        <label>ISBN (optional)<br>
+            <input name="isbn" value="{{book.isbn}}">
+        </label>
+    </p>
+    <p>
+        <label>Number of Pages<br>
+            <input name="pages" type="number" value="{{book.pages}}">
+        </label>
+        {{#if errors.pages}}
+        <div style="color: red;">
+            {{errors.pages}}
+        </div>
+        {{/if}}
+    </p>
+    <p>
+        <button type="submit">Save</button>
+        <a href="/books/{{book.id}}">Cancel</a>
+    </p>
+</form>
+
+<form action="/books/{{book.id}}?_method=DELETE" method="POST" style="margin-top:1rem"
+                              onsubmit="return confirm('Delete this book?');">
+    <button type="submit">Delete</button>
+</form>
+
+<p><a href="/books">Back to list</a></p>

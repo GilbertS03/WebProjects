@@ -1,0 +1,43 @@
+<h1>Add Book</h1>
+
+<form action="/books" method="POST">
+    <p>
+        <label>Title<br>
+            <input name="title" value="{{#if values}}{{values.title}}{{/if}}">
+        </label>
+        {{#if errors.title}}
+        <div style="color: red;">
+            {{errors.title}}
+        </div>
+        {{/if}}
+    </p>
+    <p>
+        <label>Author<br>
+            <input name="author" value="{{#if values}}{{values.author}}{{/if}}">
+        </label>
+        {{#if errors.author}}
+        <div style="color: red;">
+            {{errors.author}}
+        </div>
+        {{/if}}
+    </p>
+    <p>
+        <label>ISBN (optional)<br>
+            <input name="isbn" value="{{#if values}}{{values.isbn}}{{/if}}">
+        </label>
+    </p>
+    <p>
+        <label> Number of Pages <br>
+        <input name="pages" type="number" value="{{#if values}}{{values.pages}}{{/if}}">
+        </label>
+        {{#if errors.pages}}
+        <div style="color: red;">
+            {{errors.pages}}
+        </div>
+        {{/if}}
+    </p>
+    <p>
+        <button type="submit">Create</button>
+        <a href="/books">Cancel</a>
+    </p>
+</form>

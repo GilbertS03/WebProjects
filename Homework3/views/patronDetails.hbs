@@ -1,0 +1,11 @@
+<h2 class="mb-3">{{title}}'s Checked Out Books</h2>
+
+<ul class="list-group">
+    {{#each patronCheckedOutBooks}}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>{{this.title}} by {{this.author}}</span>
+    </li>
+    {{/each}}
+</ul>
+
+<a href="/patrons" class="btn btn-primary mt-3">Back to Patrons</a>

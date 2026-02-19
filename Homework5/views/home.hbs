@@ -1,0 +1,60 @@
+<div>
+    <h2>
+        {{title}}
+        <a href="/students/new" class="btn btn-primary" style="float: right">Add New Student</a>
+    </h2>
+</div>
+{{#if students.length}}
+<table class="table table-success table-striped-columns">
+    <tr>
+        <th>
+            StudentID
+        </th>
+        <th style="width: 150px;">
+            First
+        </th>
+        <th style="width: 150px;">
+            Last
+        </th>
+        <th>
+            Major
+        </th>
+        <th>
+            GPA
+        </th>
+        <th style="width: 300px;">
+            Actions
+        </th>
+    </tr>
+    {{#each students}}
+        <tr>
+            <td>
+                {{StudentID}}
+            </td>
+            <td>
+                {{FirstName}}
+            </td>
+            <td>
+                {{LastName}}
+            </td>
+            <td>
+                {{Major}}
+            </td>
+            <td>
+                {{GPA}}
+            </td>
+            <td>
+                <a href="/students/{{StudentID}}" class="btn btn-outline-secondary btn-sm">View</a>
+                <a href="/students/{{StudentID}}/edit" class="btn btn-outline-primary btn-sm">Edit</a>
+                <form action="/students/{{StudentID}}?_method=DELETE" method="POST"
+                      style="display: inline"
+                      onsubmit="return confirm(`Delete Student ID: {{StudentID}}?`);">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {{/each}}
+</table>
+{{else}}
+    <p>No students found!</p>
+{{/if}}

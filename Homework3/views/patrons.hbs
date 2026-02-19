@@ -1,0 +1,11 @@
+<h1 class="mb-3">Library Patrons</h1>
+
+<div class="row">
+    <ul class="list-group">
+    {{#each patrons}}
+            <li class="list-group-item d-flex justify-content-between">
+                <span><a href="http://localhost:3333/patrons/{{this.id}}">{{this.name}}</a></span>
+            </li>
+    {{/each}}
+    </ul>
+</div>
